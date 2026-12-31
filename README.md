@@ -1,13 +1,7 @@
 # Karishma Digital Library
 
-[Open the website](https://karishmakarishma6862-pixel.github.io/Digital-library/)
+**Website:** <https://karishmakarishma6862-pixel.github.io/Digital-library/>
 
-If the link does not open yet, enable GitHub Pages below.
+**Cloud Computing Lab 1:** <https://karishmakarishma6862-pixel.github.io/Digital-library/library.html?area=cloud&page=laboratory&lab=1>
 
 The site includes the Data Science and Cloud Computing learning hubs and the Lab 1 procedure PDF.
-
-To publish it, enable GitHub Pages in the repository settings:
-
-1. Open **Settings → Pages**.
-2. Select **Deploy from a branch**.
-3. Choose branch **main** and folder **/(root)**, then save.
