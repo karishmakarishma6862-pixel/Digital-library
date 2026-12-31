@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0f2942">
+    <meta name="description" content="Choose a learning hub to continue.">
+    <title>Learning Hubs | Mohan Babu University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, Arial, sans-serif;
+            color: #152b42;
+            background: #f3f7fb;
+            font-synthesis: none;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        * { box-sizing: border-box; }
+        body {
+            min-width: 320px;
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background:
+                radial-gradient(ellipse at 82% 4%, rgb(43 94 135 / 38%), transparent 34rem),
+                linear-gradient(180deg, #173653, #0b1928);
+        }
+        .site-header {
+            width: 100%;
+            background: #0f2942;
+            color: white;
+            box-shadow: 0 4px 18px rgb(15 41 66 / 12%);
+        }
+        .header-inner {
+            width: min(1120px, 100%);
+            min-height: 76px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .brand-mark {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            border: 2px solid #d4af37;
+            border-radius: 10px;
+            background: #fff;
+            color: #0f2942;
+            font-weight: 800;
+        }
+        .brand-copy { line-height: 1.35; }
+        .brand-copy strong { display: block; letter-spacing: .04em; font-size: 14px; }
+        .brand-copy span { color: #cbd5e1; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+        main {
+            width: min(760px, 100%);
+            margin: auto;
+            padding: 64px 24px 72px;
+        }
+        .intro { margin-bottom: 30px; text-align: center; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+            color: #f0c95d;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+        }
+        h1 {
+            margin: 0;
+            color: #f8fafc;
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.12;
+            letter-spacing: -.045em;
+        }
+        .intro p {
+            max-width: 520px;
+            margin: 14px auto 0;
+            color: #d0dbe7;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        .hub-list { display: flex; flex-direction: column; gap: 16px; }
+        .hub-card {
+            --hub-accent: #5948c7;
+            --hub-soft: #efedff;
+            --hub-border: #d7d2fa;
+            min-height: 132px;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border: 1px solid var(--hub-border);
+            border-left: 5px solid var(--hub-accent);
+            border-radius: 16px;
+            background: linear-gradient(110deg, color-mix(in srgb, var(--hub-soft) 58%, white), white 72%);
+            box-shadow: 0 8px 26px rgb(15 41 66 / 6%);
+            color: inherit;
+            text-decoration: none;
+            transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+        }
+        .hub-card.cloud {
+            --hub-accent: #11776f;
+            --hub-soft: #e3f7f3;
+            --hub-border: #bfe7df;
+        }
+        .hub-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--hub-accent);
+            box-shadow: 0 14px 34px color-mix(in srgb, var(--hub-accent) 15%, transparent);
+        }
+        .hub-card:focus-visible { outline: 3px solid var(--hub-accent); outline-offset: 3px; }
+        .hub-icon {
+            width: 68px;
+            height: 68px;
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            border-radius: 16px;
+            background: var(--hub-soft);
+            color: var(--hub-accent);
+            font-size: 27px;
+        }
+        .hub-copy { flex: 1; min-width: 0; }
+        .hub-copy h2 { margin: 0; color: var(--hub-accent); font-size: 20px; letter-spacing: -.02em; }
+        .hub-copy p { margin: 7px 0 0; color: #667789; font-size: 13px; line-height: 1.55; }
+        .hub-action { color: var(--hub-accent); font-size: 18px; }
+        footer {
+            padding: 20px 24px;
+            color: #bdc9d6;
+            text-align: center;
+            font-size: 12px;
+        }
+        @media (max-width: 520px) {
+            .header-inner { min-height: 68px; padding: 12px 16px; }
+            main { padding: 48px 18px 56px; }
+            .hub-card { min-height: 116px; padding: 18px; gap: 15px; }
+            .hub-icon { width: 56px; height: 56px; border-radius: 13px; font-size: 23px; }
+            .hub-copy h2 { font-size: 18px; }
+            .hub-copy p { font-size: 12px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand-mark" href="index.html" aria-label="Karishma Digital Library home" style="text-decoration:none">MBU</a>
+            <div class="brand-copy">
+                <strong>MOHAN BABU UNIVERSITY</strong>
+                <span>Student Learning Hubs</span>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="intro" aria-labelledby="page-title">
+            <div class="eyebrow"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Choose your learning hub</div>
+            <h1 id="page-title">Where would you like to go?</h1>
+            <p>Select a subject area to open its own learning website.</p>
+        </section>
+        <nav class="hub-list" aria-label="Learning hubs">
+            <a class="hub-card data-science" href="library.html?area=data-science&page=home">
+                <span class="hub-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span>
+                <span class="hub-copy">
+                    <h2>Data Science</h2>
+                    <p>Open the digital library, modules, labs, tools, assignments, and resources.</p>
+                </span>
+                <span class="hub-action" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+            <a class="hub-card cloud" href="library.html?area=cloud&page=home">
+                <span class="hub-icon" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span>
+                <span class="hub-copy">
+                    <h2>Cloud Computing</h2>
+                    <p>Explore cloud concepts, learning paths, and provider documentation.</p>
+                </span>
+                <span class="hub-action" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+        </nav>
+    </main>
+    <footer>Mohan Babu University · Student Learning Hubs</footer>
+</body>
+</html>

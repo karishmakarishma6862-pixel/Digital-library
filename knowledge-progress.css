@@ -1,0 +1,118 @@
+.knowledge-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 14px;
+}
+.knowledge-progress-card {
+    --knowledge-accent: #1a5f7a;
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #dce5ec;
+    border-radius: 12px;
+    background: #fff;
+    color: #23364a;
+    text-align: left;
+}
+.knowledge-cloud { --knowledge-accent: #11776f; }
+.knowledge-data-science { --knowledge-accent: #5948c7; }
+.knowledge-progress-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.knowledge-progress-heading h3 {
+    margin: 0;
+    color: #102f46;
+    font-size: 15px;
+    line-height: 1.4;
+}
+.knowledge-progress-heading output {
+    flex: 0 0 auto;
+    color: var(--knowledge-accent);
+    font-size: 20px;
+    font-weight: 800;
+}
+.knowledge-progress-description {
+    margin: 8px 0 13px;
+    color: #647789;
+    font-size: 11px;
+    line-height: 1.6;
+}
+.knowledge-meter {
+    height: 9px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #e8edf1;
+}
+.knowledge-meter span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--knowledge-accent);
+    transition: width .18s ease;
+}
+.knowledge-progress-form { margin-top: 14px; }
+.knowledge-progress-form > label {
+    display: block;
+    margin-bottom: 7px;
+    color: #3c5165;
+    font-size: 11px;
+    font-weight: 700;
+}
+.knowledge-range-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.knowledge-range-row input {
+    width: 100%;
+    min-width: 0;
+    accent-color: var(--knowledge-accent);
+}
+.knowledge-range-row output {
+    flex: 0 0 105px;
+    color: #52677b;
+    font-size: 10px;
+    text-align: right;
+}
+.knowledge-scale {
+    display: flex;
+    justify-content: space-between;
+    color: #718295;
+    font-size: 9px;
+}
+.knowledge-progress-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+.knowledge-progress-actions button {
+    min-height: 34px;
+    padding: 7px 11px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.knowledge-save {
+    background: var(--knowledge-accent);
+    color: #fff;
+}
+.knowledge-save:hover { filter: brightness(.92); }
+.knowledge-clear {
+    border-color: #dce5ec !important;
+    background: #fff;
+    color: #52677b;
+}
+.knowledge-clear:hover { background: #f3f6f9; }
+.knowledge-status {
+    min-height: 16px;
+    margin: 8px 0 0;
+    color: #11776f;
+    font-size: 10px;
+}

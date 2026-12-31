@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102f46">
+    <meta name="description" content="A student learning hub for cloud computing concepts and learning resources.">
+    <title>Cloud Computing Learning Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { font-family: Inter, Arial, sans-serif; color: #193247; background: #f4f8fb; font-synthesis: none; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { min-width: 320px; margin: 0; }
+        a { color: inherit; }
+        .header { position: sticky; top: 0; z-index: 5; background: #102f46; color: #fff; box-shadow: 0 4px 18px rgb(16 47 70 / 16%); }
+        .nav-wrap { width: min(1160px, 100%); min-height: 72px; margin: auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+        .brand { display: inline-flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+        .brand-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / 28%); border-radius: 12px; background: #174e67; color: #8be0d5; font-size: 19px; }
+        .brand small { display: block; margin-top: 3px; color: #bdd2de; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+        .nav-links { display: flex; align-items: center; gap: 4px; }
+        .nav-links a { padding: 9px 11px; border-radius: 8px; color: #e2edf2; text-decoration: none; font-size: 12px; font-weight: 600; }
+        .nav-links a:hover, .nav-links a:focus-visible, .skill-menu summary:hover, .skill-menu summary:focus-visible { background: #1c5971; color: white; }
+        .skill-menu { position: relative; }
+        .skill-menu summary { padding: 9px 11px; border-radius: 8px; color: #e2edf2; cursor: pointer; font-size: 12px; font-weight: 600; list-style: none; white-space: nowrap; }
+        .skill-menu summary::-webkit-details-marker { display: none; }
+        .skill-menu summary::after { content: "\f107"; margin-left: 7px; font-family: "Font Awesome 6 Free"; font-weight: 900; }
+        .skill-menu[open] summary { background: #1c5971; }
+        .skill-menu .submenu { position: absolute; top: calc(100% + 6px); left: 0; z-index: 8; min-width: 154px; padding: 6px; border: 1px solid #dfe8ee; border-radius: 10px; background: white; box-shadow: 0 12px 30px rgb(16 47 70 / 18%); }
+        .skill-menu .submenu a { display: block; color: #17364d; }
+        .skill-menu .submenu a:hover, .skill-menu .submenu a:focus-visible { background: #e7f6f3; color: #116e66; }
+        .nav-links .selector-link { margin-left: 8px; border: 1px solid rgb(139 224 213 / 55%); color: #a7eee5; }
+        main { width: min(1160px, 100%); margin: auto; padding: 34px 24px 72px; }
+        .hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 340px;
+            padding: clamp(32px, 6vw, 68px);
+            display: flex;
+            align-items: center;
+            border-radius: 24px;
+            background: linear-gradient(115deg, #102f46 0%, #14536c 58%, #13877e 100%);
+            color: white;
+            box-shadow: 0 18px 46px rgb(16 47 70 / 20%);
+        }
+        .hero::after { content: "\f0c2"; position: absolute; right: 4%; bottom: -34%; color: rgb(255 255 255 / 8%); font-family: "Font Awesome 6 Free"; font-weight: 900; font-size: clamp(200px, 36vw, 430px); line-height: 1; }
+        .hero-content { position: relative; z-index: 1; max-width: 660px; }
+        .hero-label { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; color: #a6eee4; font-size: 12px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+        h1 { margin: 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.04; letter-spacing: -.045em; }
+        .hero p { max-width: 570px; margin: 18px 0 0; color: #e1edf2; font-size: 15px; line-height: 1.75; }
+        .hero-action { display: inline-flex; align-items: center; gap: 9px; margin-top: 25px; padding: 12px 17px; border-radius: 9px; background: #a9eee5; color: #102f46; text-decoration: none; font-size: 13px; font-weight: 800; }
+        .hero-action:hover { background: #d3faf5; }
+        .section { margin-top: 58px; scroll-margin-top: 96px; }
+        .section-heading { margin-bottom: 20px; }
+        .section-heading span { color: #168276; font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+        .section-heading h2 { margin: 7px 0 0; color: #123149; font-size: clamp(24px, 4vw, 32px); letter-spacing: -.035em; }
+        .section-heading p { max-width: 650px; margin: 9px 0 0; color: #657789; font-size: 14px; line-height: 1.65; }
+        .topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+        .topic-card { min-height: 176px; padding: 20px; border: 1px solid #dfe8ee; border-radius: 14px; background: white; box-shadow: 0 7px 22px rgb(16 47 70 / 5%); }
+        .topic-icon { width: 39px; height: 39px; display: grid; place-items: center; border-radius: 11px; background: #e7f6f3; color: #138276; }
+        .topic-card h3 { margin: 15px 0 7px; color: #17364d; font-size: 15px; }
+        .topic-card p { margin: 0; color: #657789; font-size: 12px; line-height: 1.65; }
+        .module-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+        .module-card { align-self: start; overflow: hidden; border: 1px solid #dfe8ee; border-radius: 14px; background: white; box-shadow: 0 7px 22px rgb(16 47 70 / 5%); }
+        .module-card[open] { border-color: #b7ddd7; }
+        .module-card summary { position: relative; min-height: 116px; padding: 18px 48px 18px 20px; cursor: pointer; list-style: none; }
+        .module-card summary::-webkit-details-marker { display: none; }
+        .module-card summary::after { content: "\f107"; position: absolute; top: 50%; right: 20px; color: #138276; font-family: "Font Awesome 6 Free"; font-weight: 900; transform: translateY(-50%); }
+        .module-card[open] summary::after { content: "\f106"; }
+        .module-number { display: inline-block; margin-bottom: 8px; color: #138276; font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+        .module-card summary h3 { margin: 0; color: #17364d; font-size: 15px; }
+        .module-card summary p { margin: 6px 0 0; color: #657789; font-size: 12px; line-height: 1.55; }
+        .module-content { padding: 0 20px 18px; border-top: 1px solid #edf1f4; }
+        .module-content h4 { margin: 15px 0 7px; color: #28506a; font-size: 11px; }
+        .module-content ul { margin: 0; padding-left: 18px; color: #657789; font-size: 12px; line-height: 1.75; }
+        .module-note { margin: 16px 0 0; padding: 13px 15px; border-left: 3px solid #138276; border-radius: 0 9px 9px 0; background: #e9f6f4; color: #466476; font-size: 12px; line-height: 1.65; }
+        .path-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; counter-reset: step; }
+        .path-step { position: relative; padding: 18px; border: 1px solid #dfe8ee; border-radius: 13px; background: white; counter-increment: step; }
+        .path-step::before { content: "0" counter(step); color: #138276; font-size: 11px; font-weight: 800; letter-spacing: .1em; }
+        .path-step h3 { margin: 9px 0 6px; color: #17364d; font-size: 13px; }
+        .path-step p { margin: 0; color: #657789; font-size: 12px; line-height: 1.6; }
+        .info-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+        .info-card { padding: 20px; border: 1px solid #dfe8ee; border-radius: 14px; background: white; box-shadow: 0 7px 22px rgb(16 47 70 / 5%); }
+        .info-card h3 { margin: 13px 0 7px; color: #17364d; font-size: 15px; }
+        .info-card p, .info-card li { color: #657789; font-size: 12px; line-height: 1.7; }
+        .info-card p { margin: 0; }
+        .info-card ul { margin: 10px 0 0; padding-left: 18px; }
+        .info-card a { color: #11776f; font-weight: 700; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+        .section-note { margin: 17px 0 0; padding: 14px 16px; border-left: 3px solid #138276; border-radius: 0 9px 9px 0; background: #e9f6f4; color: #466476; font-size: 12px; line-height: 1.65; }
+        .resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .resource-link { display: flex; align-items: center; gap: 13px; padding: 17px; border: 1px solid #dfe8ee; border-radius: 12px; background: white; text-decoration: none; }
+        .resource-link:hover { border-color: #62b9ad; box-shadow: 0 8px 22px rgb(16 47 70 / 7%); }
+        .resource-link i { color: #138276; font-size: 17px; }
+        .resource-link span { flex: 1; color: #17364d; font-size: 12px; font-weight: 700; }
+        .resource-link .external { color: #8190a0; font-size: 11px; }
+        .footer { margin-top: 44px; padding: 24px; border-top: 1px solid #dfe8ee; color: #738295; text-align: center; font-size: 12px; }
+        @media (max-width: 820px) {
+            .nav-wrap { align-items: flex-start; flex-direction: column; gap: 10px; padding: 12px 18px; }
+            .nav-links { width: 100%; flex-wrap: wrap; }
+            .nav-links .selector-link { margin-left: 0; }
+            .skill-menu .submenu { top: calc(100% + 3px); }
+            main { padding: 22px 18px 56px; }
+            .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .module-list { grid-template-columns: 1fr; }
+            .path-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .resource-list { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 520px) {
+            .nav-wrap { padding: 11px 15px; }
+            .nav-links { gap: 2px; }
+            .nav-links a, .skill-menu summary { padding: 8px 9px; font-size: 11px; }
+            main { padding: 15px 14px 44px; }
+            .hero { min-height: 340px; border-radius: 18px; }
+            .hero p { font-size: 14px; }
+            .topic-grid, .path-list { grid-template-columns: 1fr; }
+            .info-grid { grid-template-columns: 1fr; }
+            .topic-card { min-height: 0; }
+            .section { margin-top: 44px; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-wrap">
+            <a class="brand" href="#home" aria-label="Cloud Computing Learning Hub home">
+                <span class="brand-icon" aria-hidden="true"><i class="fa-solid fa-cloud"></i></span>
+                <span>Cloud Computing<small>Student Learning Hub</small></span>
+            </a>
+            <nav class="nav-links" aria-label="Cloud Computing navigation">
+                <a href="#home">Home</a>
+                <a href="#cloud-computing">Cloud Computing</a>
+                <a href="#modules">Modules</a>
+                <a href="#subjects">Subjects</a>
+                <a href="#hackathons">Hackathons</a>
+                <a href="#projects">Projects</a>
+                <details class="skill-menu">
+                    <summary>Skill Learn</summary>
+                    <div class="submenu">
+                        <a href="#hands-on">Hands-On</a>
+                        <a href="#certifications">Certifications</a>
+                    </div>
+                </details>
+                <a href="#careers">Careers</a>
+                <a class="selector-link" href="index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Course selector</a>
+            </nav>
+        </div>
+    </header>
+    <main>
+        <section class="hero" id="home" aria-labelledby="hero-title">
+            <div class="hero-content">
+                <div class="hero-label"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Learn · Build · Explore</div>
+                <h1 id="hero-title">Cloud Computing</h1>
+                <p>Explore how on-demand computing services make it possible to build, deploy, and scale applications. Start with the foundations, then follow a practical learning path through cloud platforms and modern infrastructure.</p>
+                <a class="hero-action" href="#modules">Explore the modules <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+            </div>
+        </section>
+        <section class="section" id="cloud-computing" aria-labelledby="topics-title">
+            <div class="section-heading">
+                <span>Core concepts</span>
+                <h2 id="topics-title">Explore the building blocks</h2>
+                <p>Use these topic areas as a starting point for understanding cloud systems and the decisions behind them.</p>
+            </div>
+            <div class="topic-grid">
+                <article class="topic-card">
+                    <div class="topic-icon"><i class="fa-solid fa-cubes" aria-hidden="true"></i></div>
+                    <h3>Cloud Fundamentals</h3>
+                    <p>On-demand services, elasticity, shared infrastructure, availability, and the cloud service model.</p>
+                </article>
+                <article class="topic-card">
+                    <div class="topic-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+                    <h3>Service &amp; Deployment Models</h3>
+                    <p>Compare IaaS, PaaS, and SaaS, along with public, private, hybrid, and community cloud approaches.</p>
+                </article>
+                <article class="topic-card">
+                    <div class="topic-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></div>
+                    <h3>Virtualization &amp; Containers</h3>
+                    <p>Learn how virtual machines, containers, and orchestration support efficient application environments.</p>
+                </article>
+                <article class="topic-card">
+                    <div class="topic-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></div>
+                    <h3>Cloud Storage &amp; Databases</h3>
+                    <p>Understand object, block, and file storage, managed databases, durability, and backup strategies.</p>
+                </article>
+                <article class="topic-card">
+                    <div class="topic-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+                    <h3>Cloud Networking</h3>
+                    <p>Explore virtual networks, subnets, routing, load balancing, DNS, and secure connectivity.</p>
+                </article>
+                <article class="topic-card">
+                    <div class="topic-icon"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></div>
+                    <h3>Security &amp; Operations</h3>
+                    <p>Build a foundation in identity and access, encryption, monitoring, reliability, and cost awareness.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="modules" aria-labelledby="modules-title">
+            <div class="section-heading">
+                <span>Cloud Computing study modules</span>
+                <h2 id="modules-title">Learn step by step</h2>
+                <p>Open a module to see the key topics and learning goals. These are study outlines, not official university course materials.</p>
+            </div>
+            <div class="module-list">
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 01</span>
+                        <h3>Cloud Computing Fundamentals</h3>
+                        <p>Understand cloud characteristics, benefits, limitations, and shared responsibility.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>On-demand services, elasticity, and measured usage</li>
+                            <li>Regions, availability zones, and service availability</li>
+                            <li>Shared responsibility and common cloud use cases</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Explain what makes a service a cloud service and identify its main trade-offs.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 02</span>
+                        <h3>Service and Deployment Models</h3>
+                        <p>Compare service layers and ways organizations deploy cloud infrastructure.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Infrastructure, platform, and software as a service</li>
+                            <li>Public, private, hybrid, and community cloud models</li>
+                            <li>Choosing a model based on control and operational needs</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Choose and justify a suitable cloud model for a simple scenario.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 03</span>
+                        <h3>Virtualization and Containers</h3>
+                        <p>Learn how virtual machines and containers package and isolate workloads.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Hypervisors, virtual machines, and resource allocation</li>
+                            <li>Container images, registries, and runtime basics</li>
+                            <li>Container orchestration concepts and scaling</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Describe when a virtual machine or a container may be appropriate.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 04</span>
+                        <h3>Cloud Compute and Serverless</h3>
+                        <p>Explore virtual machines, application platforms, functions, and scaling basics.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Compute instances and machine images</li>
+                            <li>Managed application platforms and serverless functions</li>
+                            <li>Autoscaling concepts and workload selection</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Match a basic application workload to a compute option and explain why.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 05</span>
+                        <h3>Cloud Storage and Databases</h3>
+                        <p>Choose storage and database patterns for common application data.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Object, block, and file storage</li>
+                            <li>Relational and NoSQL managed database concepts</li>
+                            <li>Durability, backup, recovery, and data lifecycle</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Select a storage type for a simple use case and identify a backup consideration.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 06</span>
+                        <h3>Cloud Networking and Content Delivery</h3>
+                        <p>Understand how cloud resources communicate securely and efficiently.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Virtual networks, subnets, routes, and gateways</li>
+                            <li>DNS, load balancing, and network access controls</li>
+                            <li>Content delivery networks and caching fundamentals</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Sketch a basic network path between a user and a hosted application.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 07</span>
+                        <h3>Cloud Security and Identity</h3>
+                        <p>Apply foundational access, data protection, and security monitoring practices.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Identity, roles, permissions, and least privilege</li>
+                            <li>Encryption in transit and at rest</li>
+                            <li>Security groups, audit logs, and incident awareness</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Identify basic ways to reduce unnecessary access to a cloud resource.</li></ul>
+                    </div>
+                </details>
+                <details class="module-card">
+                    <summary>
+                        <span class="module-number">Module 08</span>
+                        <h3>Deployment, Monitoring, and Cost</h3>
+                        <p>Learn how teams deploy changes, observe systems, and manage cloud spending.</p>
+                    </summary>
+                    <div class="module-content">
+                        <h4>Topics</h4>
+                        <ul>
+                            <li>Infrastructure as code and repeatable deployments</li>
+                            <li>Version control and continuous integration concepts</li>
+                            <li>Metrics, logs, alerts, budgets, and resource cleanup</li>
+                        </ul>
+                        <h4>Learning goal</h4>
+                        <ul><li>Outline a basic deployment and monitoring checklist for a small project.</li></ul>
+                    </div>
+                </details>
+            </div>
+            <p class="module-note">Use official provider documentation for hands-on labs. Check pricing first, set budget alerts where available, and remove test resources when finished.</p>
+        </section>
+        <section class="section" id="subjects" aria-labelledby="subjects-title">
+            <div class="section-heading">
+                <span>Subject</span>
+                <h2 id="subjects-title">Cloud Computing (CC)</h2>
+                <p>This learning hub currently focuses on Cloud Computing concepts and related practice.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></div>
+                    <h3>CC · Cloud Computing</h3>
+                    <p>Study cloud fundamentals, service and deployment models, virtualization, storage, networking, security, and operations.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="learning-path" aria-labelledby="path-title">
+            <div class="section-heading">
+                <span>A beginner-friendly sequence</span>
+                <h2 id="path-title">A practical learning path</h2>
+                <p>Move from concepts to a small, well-understood deployment. Practice only in accounts and environments you control.</p>
+            </div>
+            <div class="path-list">
+                <article class="path-step">
+                    <h3>Learn the fundamentals</h3>
+                    <p>Understand regions, availability zones, shared responsibility, and service models.</p>
+                </article>
+                <article class="path-step">
+                    <h3>Explore core services</h3>
+                    <p>Study compute, storage, databases, and networking through provider documentation.</p>
+                </article>
+                <article class="path-step">
+                    <h3>Build a small project</h3>
+                    <p>Deploy a simple static page or application with clear access and spending limits.</p>
+                </article>
+                <article class="path-step">
+                    <h3>Review and improve</h3>
+                    <p>Check security, availability, monitoring, cleanup, and cost before expanding the project.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="hackathons" aria-labelledby="hackathons-title">
+            <div class="section-heading">
+                <span>Build with a team</span>
+                <h2 id="hackathons-title">Hackathons</h2>
+                <p>Use hackathons to practice turning a problem into a small, working cloud solution. Check each organizer for current events, eligibility, and dates.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-people-group" aria-hidden="true"></i></div>
+                    <h3>Find an event</h3>
+                    <p>Browse current community and student events on <a href="https://devpost.com/hackathons" target="_blank" rel="noopener noreferrer">Devpost Hackathons</a> or <a href="https://mlh.io/seasons/2026/events" target="_blank" rel="noopener noreferrer">Major League Hacking</a>.</p>
+                </article>
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-list-check" aria-hidden="true"></i></div>
+                    <h3>Prepare thoughtfully</h3>
+                    <p>Read the rules, agree on a small goal, divide team responsibilities, and use only accounts and services you are authorized to access.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="projects" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <span>Practice by making</span>
+                <h2 id="projects-title">Cloud project ideas</h2>
+                <p>Start small, document what you build, and review access, costs, and cleanup before sharing a project.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-globe" aria-hidden="true"></i></div>
+                    <h3>Static site deployment</h3>
+                    <p>Publish a small static website and document its hosting, domain, and HTTPS setup.</p>
+                </article>
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-box-archive" aria-hidden="true"></i></div>
+                    <h3>Cloud storage explorer</h3>
+                    <p>Create a simple interface for browsing sample files, with access restricted to your own test environment.</p>
+                </article>
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-chart-area" aria-hidden="true"></i></div>
+                    <h3>Service health dashboard</h3>
+                    <p>Build a basic dashboard that displays status information from services you control or public sample data.</p>
+                </article>
+            </div>
+            <p class="section-note">Cloud services can incur charges. Use free-tier terms only after checking current limits, set budget alerts where available, and remove test resources when finished.</p>
+        </section>
+        <section class="section" id="skill-learn" aria-labelledby="skill-title">
+            <div class="section-heading">
+                <span>Grow your practical skills</span>
+                <h2 id="skill-title">Skill Learn</h2>
+                <p>Pair guided hands-on practice with structured study, then use official certification pages to check current exam requirements.</p>
+            </div>
+            <div id="hands-on" class="section" aria-labelledby="hands-on-title">
+                <div class="section-heading">
+                    <span>Practice</span>
+                    <h2 id="hands-on-title">Hands-On</h2>
+                </div>
+                <div class="info-grid">
+                    <article class="info-card">
+                        <div class="topic-icon"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i></div>
+                        <h3>Deploy a static page</h3>
+                        <p>Follow a provider's getting-started guide to publish a basic page in a personal sandbox account.</p>
+                    </article>
+                    <article class="info-card">
+                        <div class="topic-icon"><i class="fa-solid fa-user-shield" aria-hidden="true"></i></div>
+                        <h3>Practice access control</h3>
+                        <p>Review identity and permissions concepts and use least-privilege access in a test environment.</p>
+                    </article>
+                    <article class="info-card">
+                        <div class="topic-icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+                        <h3>Explore monitoring</h3>
+                        <p>Use sample metrics to learn how dashboards, alerts, and service logs help operators understand system health.</p>
+                    </article>
+                </div>
+            </div>
+            <div id="certifications" class="section" aria-labelledby="certifications-title">
+                <div class="section-heading">
+                    <span>Official exam information</span>
+                    <h2 id="certifications-title">Certifications</h2>
+                    <p>Certification names, exams, and requirements can change; confirm details on the provider's official page.</p>
+                </div>
+                <div class="resource-list">
+                    <a class="resource-link" href="https://aws.amazon.com/certification/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-aws" aria-hidden="true"></i><span>AWS Certifications</span><i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+                    </a>
+                    <a class="resource-link" href="https://learn.microsoft.com/credentials/" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>Microsoft Credentials</span><i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+                    </a>
+                    <a class="resource-link" href="https://cloud.google.com/learn/certification" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-brands fa-google" aria-hidden="true"></i><span>Google Cloud Certifications</span><i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="careers" aria-labelledby="careers-title">
+            <div class="section-heading">
+                <span>Explore opportunities</span>
+                <h2 id="careers-title">Careers</h2>
+                <p>Cloud roles combine technical foundations, communication, and careful operational habits. Role expectations vary by employer.</p>
+            </div>
+            <div class="info-grid">
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-headset" aria-hidden="true"></i></div>
+                    <h3>Cloud Support Associate</h3>
+                    <p>Help users troubleshoot services and learn how cloud platforms, networks, and permissions fit together.</p>
+                </article>
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i></div>
+                    <h3>Junior Cloud / Operations Engineer</h3>
+                    <p>Support deployments, monitor services, document changes, and help maintain reliable environments.</p>
+                </article>
+                <article class="info-card">
+                    <div class="topic-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+                    <h3>Platform / DevOps Associate</h3>
+                    <p>Assist with repeatable build and deployment workflows, automation, and collaboration across teams.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section" id="resources" aria-labelledby="resources-title">
+            <div class="section-heading">
+                <span>Official documentation</span>
+                <h2 id="resources-title">Continue learning</h2>
+                <p>Start with the documentation and introductory learning material published by cloud providers.</p>
+            </div>
+            <div class="resource-list">
+                <a class="resource-link" href="https://docs.aws.amazon.com/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-aws" aria-hidden="true"></i><span>AWS Documentation</span><i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+                </a>
+                <a class="resource-link" href="https://learn.microsoft.com/azure/" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-microsoft" aria-hidden="true"></i><span>Microsoft Azure Learn</span><i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+                </a>
+                <a class="resource-link" href="https://cloud.google.com/docs" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-google" aria-hidden="true"></i><span>Google Cloud Documentation</span><i class="fa-solid fa-arrow-up-right-from-square external" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">Cloud Computing Learning Hub · Mohan Babu University</footer>
+</body>
+</html>
